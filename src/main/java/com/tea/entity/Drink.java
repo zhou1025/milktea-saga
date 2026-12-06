@@ -12,8 +12,13 @@ public class Drink {
     private Integer isActive;
     private LocalDateTime createdAt;
 
-    private Drink() {}
-
+    public Drink() {}
+    public Drink(String name, String category, BigDecimal price, Integer stock) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+        this.stock = stock;
+    }
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
 
