@@ -9,8 +9,11 @@ public class Member {
     private Integer points;
     private LocalDateTime createdAt;
 
-    private Member() {}
-
+    public Member() {}
+    public Member(String name, String phone) {
+        this.name = name;
+        this.phone = phone;
+    }
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
 
