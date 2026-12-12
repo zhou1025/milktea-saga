@@ -10,7 +10,7 @@ public class TeaOrder {
     private String status;
     private LocalDateTime createdAt;
 
-    private TeaOrder() {}
+    public TeaOrder() {}
 
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}

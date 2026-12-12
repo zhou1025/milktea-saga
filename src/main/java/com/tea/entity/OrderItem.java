@@ -11,11 +11,12 @@ public class OrderItem {
     private BigDecimal subtotal = BigDecimal.valueOf(0);
     private String drinkName;
 
-    private OrderItem() {}
+    public OrderItem() {}
 
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
 
+    public Long getOrderId() {return orderId;}
     public void setOrderId(Long orderId) {this.orderId = orderId;}
 
     public Long getDrinkId() {return drinkId;}
