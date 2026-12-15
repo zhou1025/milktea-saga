@@ -18,12 +18,12 @@ public class StatService {
     public List<SaleRank> topSalesThisMonth(int topN) {
         String sql = "SELECT d.name AS drink_name, "
                 + "     SUM(oi.quantity) AS total_qty, "
-                + "     SUM(oi.subtotal) AS total_amount, "
+                + "     SUM(oi.subtotal) AS total_amount "
                 + "FROM order_item oi "
                 + "JOIN drink d ON d.id = oi.drink_id "
                 + "JOIN tea_order o ON o.id = oi.order_id "
                 + "WHERE o.status = 'PAID' "
-                + "  AND o.created_at >= DATE_FORMAT(NOT, '%Y-%m-01') "
+                + "  AND o.created_at >= DATE_FORMAT(NOW(), '%Y-%m-01') "
                 + "GROUP BY d.id, d.name "
                 + "ORDER BY total_qty DESC "
                 + "LIMIT ?";
@@ -47,10 +47,11 @@ public class StatService {
     public MonthlySummary monthlySummary() {
         String sql = "SELECT COUNT(*) AS cnt, "
                    + "IFNULL(SUM(total_amount), 0) AS sum_amt, "
-                   + "IFNULL(AVG(total_amount), 0) AS avg_amt "
+                   + "IFNULL(AVG(total_amount), 0) AS avg_amt, "
+                   + "DATE_FORMAT(NOW(), '%Y-%m') AS period "
                    + "FROM tea_order "
                    + "WHERE status = 'PAID'"
-                   + "AND created_at >= DATE_FORMAT(NOW(), %Y-%m-01') ";
+                   + "AND created_at >= DATE_FORMAT(NOW(), '%Y-%m-01') ";
         try (Connection conn = DbUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {

@@ -10,7 +10,7 @@ public class TeaOrderDao {
         String sql = "INSERT INTO tea_order (member_id, total_amount, status) "
                 + "VALUES (?, ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            if (order.getMemberId() != null) {
+            if (order.getMemberId() == null) {
                 ps.setNull(1, Types.BIGINT);
             } else {
                 ps.setLong(1, order.getMemberId());
@@ -29,10 +29,11 @@ public class TeaOrderDao {
         throw new SQLException("订单插入未返回主键");
     }
     public TeaOrder findById(Long id) {
-        String sql = "SELECT id, member_id, total_amount, status, create_at "
+        String sql = "SELECT id, member_id, total_amount, status, created_at "
                 + "FROM tea_order WHERE id = ?";
         try (Connection conn = DbUtil.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     TeaOrder o = new TeaOrder();
@@ -41,7 +42,7 @@ public class TeaOrderDao {
                     o.setMemberId(rs.wasNull() ? null : mid);
                     o.setTotalAmount(rs.getBigDecimal("total_amount"));
                     o.setStatus(rs.getString("status"));
-                    Timestamp ts = rs.getTimestamp("create_at");
+                    Timestamp ts = rs.getTimestamp("created_at");
                     if (ts != null) {
                         o.setCreatedAt(ts.toLocalDateTime());
                     }
@@ -54,10 +55,10 @@ public class TeaOrderDao {
         }
     }
     public java.util.List<TeaOrder> listOrdersByMemberId(Long memberId) {
-        String sql = "SELECT o.id, o.member_id, o.total_amount, o.status, o.create_at "
+        String sql = "SELECT o.id, o.member_id, o.total_amount, o.status, o.created_at "
                 + "FROM tea_order o "
                 + "WHERE o.member_id = ?"
-                + "ORDER BY o.create_at DESC";
+                + "ORDER BY o.created_at DESC";
         java.util.List<TeaOrder> list = new java.util.ArrayList<>();
         try (Connection conn = DbUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {

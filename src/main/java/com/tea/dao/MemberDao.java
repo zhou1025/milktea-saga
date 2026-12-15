@@ -10,7 +10,7 @@ import java.sql.*;
 public class MemberDao {
     public Member findByPhone(String phone) {
         String sql = "SELECT id, name, phone, points, created_at "
-                   + "FROM member WHERE name = ?";
+                   + "FROM member WHERE phone = ?";
         try (Connection conn = DbUtil.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, phone);

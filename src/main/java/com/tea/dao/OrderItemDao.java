@@ -26,7 +26,7 @@ public class OrderItemDao {
                 + "        oi.unit_price, oi.subtotal, d.name AS drink_name "
                 + "FROM order_item oi "
                 + "JOIN drink d ON d.id = oi.drink_id "
-                + "WHERE oi.order_id = ?"
+                + "WHERE oi.order_id = ? "
                 + "ORDER BY oi.id";
         List<OrderItem> list = new ArrayList<>();
         try (Connection conn = DbUtil.getConnection();
@@ -36,10 +36,10 @@ public class OrderItemDao {
                 while (rs.next()) {
                     OrderItem it = new OrderItem();
                     it.setId(rs.getLong("id"));
-                    it.setOrderId(rs.getLong("order-id"));
-                    it.setDrinkId(rs.getLong("drink-id"));
+                    it.setOrderId(rs.getLong("order_id"));
+                    it.setDrinkId(rs.getLong("drink_id"));
                     it.setQuantity(rs.getInt("quantity"));
-                    it.setUnitPrice(rs.getBigDecimal("unit-price"));
+                    it.setUnitPrice(rs.getBigDecimal("unit_price"));
                     it.setSubtotal(rs.getBigDecimal("subtotal"));
                     it.setDrinkName(rs.getString("drink_name"));
                     list.add(it);

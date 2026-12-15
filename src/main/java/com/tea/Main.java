@@ -172,7 +172,7 @@ public class Main {
         else System.out.println("✗ 下架失败");
     }
     private static void lowStock() {
-        List<Drink> list = drinkSvc.listALLActive();
+        List<Drink> list = drinkSvc.listLowStock();
         System.out.println();
         System.out.println("========= 库存预警（< 10 杯）=========");
         if (list.isEmpty()) {
@@ -245,7 +245,7 @@ public class Main {
         System.out.println("请输入会员手机号（输入0表示散客） > ");
         String phone = readLine();
         Member member = null;
-        if ("0".equals(phone)) {
+        if (!"0".equals(phone)) {
             member = memberSvc.findByPhone(phone);
             if (member == null) {
                 System.out.println("✗ 该手机号未注册，按散客处理（如需注册请到「会员管理 -> 新增会员」）");
@@ -361,7 +361,7 @@ public class Main {
             if ("0".equals(op)) return;
             switch (op) {
                 case "1" -> topSales();
-                case "2" -> monthluAmount();
+                case "2" -> monthlyAmount();
                 case "3" -> lowStock();
                 default  -> System.out.println("✗ 无效选项");
             }

@@ -13,8 +13,8 @@ public class OrderItem {
 
     public OrderItem() {}
 
-    public OrderItem(Long id, Integer quantity, BigDecimal unitPrice) {
-        this.id = id;
+    public OrderItem(Long drinkId, Integer quantity, BigDecimal unitPrice) {
+        this.drinkId = drinkId;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
     }
@@ -33,7 +33,7 @@ public class OrderItem {
     public BigDecimal getUnitPrice() {return unitPrice;}
     public void setUnitPrice(BigDecimal unitPrice) {this.unitPrice = unitPrice;}
 
-    public BigDecimal getSubtotal() {return subtotal;}
+    public BigDecimal getSubtotal() {return BigDecimal.valueOf(quantity).multiply(unitPrice);}
     public void setSubtotal(BigDecimal subtotal) {this.subtotal = subtotal;}
 
     public String getDrinkName() {return drinkName;}
