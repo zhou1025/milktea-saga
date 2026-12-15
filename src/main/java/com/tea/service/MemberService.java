@@ -7,7 +7,7 @@ import java.util.List;
 
 public class MemberService {
     private final MemberDao memberDao = new MemberDao();
-    public Member findMemberByPhone(String phone) {
+    public Member findByPhone(String phone) {
         if (phone == null || phone.isBlank()) return null;
         return memberDao.findByPhone(phone.trim());
     }

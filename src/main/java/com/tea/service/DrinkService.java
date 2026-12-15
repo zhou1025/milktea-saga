@@ -18,7 +18,7 @@ public class DrinkService {
         return drinkDao.findById(id);
     }
 
-    public boolean addDRink(String name, String category, BigDecimal price, Integer stock) {
+    public boolean addDrink(String name, String category, BigDecimal price, Integer stock) {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("奶茶名不能为空");
         if (price == null || price.signum() <= 0) throw new IllegalArgumentException("价格必须大于0");
         if (stock == null || stock < 0) throw new IllegalArgumentException("库存必须大于等于0");

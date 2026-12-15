@@ -13,6 +13,11 @@ public class OrderItem {
 
     public OrderItem() {}
 
+    public OrderItem(Long id, Integer quantity, BigDecimal unitPrice) {
+        this.id = id;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+    }
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
 

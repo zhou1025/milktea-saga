@@ -7,7 +7,8 @@ import java.sql.SQLException;
 public class DbUtil {
     private static final String URL = "jdbc:mysql://localhost:3306/milktea_saga"
             + "?useUnicode=true&characterEncoding=utf8"
-            + "&useSSL=false&serverTimezone=Asia/Shanghai";
+            + "&useSSL=false&serverTimezone=Asia/Shanghai"
+            + "&sslMode=REQUIRED";
     private static final String USER = "root";
     private static final String PASSWORD = "zhoukehan1025";
 

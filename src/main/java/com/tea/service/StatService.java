@@ -15,7 +15,7 @@ public class StatService {
     public record SaleRank(String drinkName, int totalQty, BigDecimal totalAmount) {}
     public record MonthlySummary(String period, int orderCount,
                                  BigDecimal totalAmount, BigDecimal avgAmount) {}
-    public List<SaleRank> listSalesRank(int topN) {
+    public List<SaleRank> topSalesThisMonth(int topN) {
         String sql = "SELECT d.name AS drink_name, "
                 + "     SUM(oi.quantity) AS total_qty, "
                 + "     SUM(oi.subtotal) AS total_amount, "

@@ -104,7 +104,7 @@ public class OrderService {
         }
         return -1;
     }
-    public TeaOrder findById(Long id) {
+    public TeaOrder findOrderById(Long id) {
         return teaOrderDao.findById(id);
     }
 
